@@ -11,7 +11,7 @@ import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public class ModPlacedFeatures {
@@ -24,10 +24,10 @@ public class ModPlacedFeatures {
 	}
 
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
-		PlacementUtils.register(context, PILE_HAY_VILLAGE, holdergetter.getOrThrow(PileFeatures.PILE_HAY), Lists.newArrayList());
-		PlacementUtils.register(context, OAK_VILLAGE, holdergetter.getOrThrow(TreeFeatures.OAK), Lists.newArrayList());
-		PlacementUtils.register(context, FLOWER_PLAIN_VILLAGE, holdergetter.getOrThrow(VegetationFeatures.FLOWER_PLAIN), Lists.newArrayList());
+		PlacementUtils.register(context, PILE_HAY_VILLAGE, configuredFeatures.getOrThrow(PileFeatures.PILE_HAY), Lists.newArrayList());
+		PlacementUtils.register(context, OAK_VILLAGE, configuredFeatures.getOrThrow(TreeFeatures.OAK), Lists.newArrayList());
+		PlacementUtils.register(context, FLOWER_PLAIN_VILLAGE, configuredFeatures.getOrThrow(VegetationFeatures.FLOWER_PLAIN), Lists.newArrayList());
 	}
 }

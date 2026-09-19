@@ -23,7 +23,6 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber
@@ -33,12 +32,11 @@ public class UndergroundDatagen {
 		DataGenerator generator = event.getGenerator();
 		PackOutput packOutput = generator.getPackOutput();
 
-		event.createDatapackRegistryObjects(BUILDER);
-		CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+		event.createWorldRegistryObjects(BUILDER);
 
-		generator.addProvider(true, new UndergroundStructureFeatureTagProvider(packOutput, lookupProvider));
-		generator.addProvider(true, new UndergroundBiomeTagProvider(packOutput, lookupProvider));
-		generator.addProvider(true, new UndergroundLanguageProvider(packOutput));
+		event.createProvider(UndergroundStructureFeatureTagProvider::new);
+		event.createProvider(UndergroundBiomeTagProvider::new);
+		event.createProvider(UndergroundLanguageProvider::new);
 
 		generator.addProvider(true, new StructureUpdater("structure/village", packOutput, event.getResourceManager(PackType.SERVER_DATA)));
 	}
