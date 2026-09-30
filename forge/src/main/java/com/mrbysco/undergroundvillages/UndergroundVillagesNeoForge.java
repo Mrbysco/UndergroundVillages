@@ -14,7 +14,7 @@ public class UndergroundVillagesNeoForge {
 	public UndergroundVillagesNeoForge(ModContainer container, Dist dist) {
 		CommonClass.init();
 
-		container.registerConfig(ModConfig.Type.COMMON, UndergroundConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, UndergroundConfig.commonSpec);
 
 		if (dist.isClient()) {
 			container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
