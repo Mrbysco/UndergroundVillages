@@ -19,15 +19,14 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nonnull;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -38,17 +37,16 @@ public class StructureUpdater implements DataProvider {
 	private final PackOutput output;
 	private final ResourceManager resources;
 
-	public StructureUpdater(PackOutput output, ResourceManager manager) {
-		this.basePath = "structure/village";
+	public StructureUpdater(PackOutput output, String path, ResourceManager manager) {
+		this.basePath = path;
 		this.output = output;
 		this.resources = manager;
 	}
 
 	@Override
-	@NotNull
-	public CompletableFuture<?> run(@Nonnull CachedOutput cache) {
+	public CompletableFuture<?> run(CachedOutput cache) {
 		try {
-			for (var entry : this.resources.listResources(this.basePath, $ -> true).entrySet())
+			for (var entry : this.resources.listResources(this.basePath, _ -> true).entrySet())
 				if (entry.getKey().getNamespace().equals(Constants.MOD_ID))
 					process(entry.getKey(), entry.getValue(), cache);
 			return CompletableFuture.completedFuture(null);
@@ -68,7 +66,6 @@ public class StructureUpdater implements DataProvider {
 		}
 	}
 
-	@SuppressWarnings("deprecation")
 	private void writeNBTTo(Identifier loc, CompoundTag data, CachedOutput cache) throws IOException {
 		ByteArrayOutputStream bytearrayoutputstream = new ByteArrayOutputStream();
 		NbtIo.writeCompressed(data, bytearrayoutputstream);
@@ -79,14 +76,13 @@ public class StructureUpdater implements DataProvider {
 
 	private static CompoundTag updateNBT(CompoundTag nbt) {
 		final CompoundTag updatedNBT = DataFixTypes.STRUCTURE.updateToCurrentVersion(
-				DataFixers.getDataFixer(), nbt, nbt.getIntOr("DataVersion", 0)
+				DataFixers.getDataFixer(), nbt, NbtUtils.getDataVersion(nbt)
 		);
 		StructureTemplate template = new StructureTemplate();
-		template.load(BuiltInRegistries.BLOCK, updatedNBT);
+		StructureTemplate.load(BuiltInRegistries.BLOCK, updatedNBT);
 		return template.save(new CompoundTag());
 	}
 
-	@Nonnull
 	@Override
 	public String getName() {
 		return "Update structure files in " + this.basePath;

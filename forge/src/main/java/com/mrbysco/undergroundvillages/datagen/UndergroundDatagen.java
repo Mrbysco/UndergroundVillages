@@ -41,7 +41,7 @@ public class UndergroundDatagen {
 		event.addProvider(UndergroundBiomeTagProvider::new);
 		event.addProvider(UndergroundLanguageProvider::new);
 
-		event.addProvider((output) -> new StructureUpdater(output, event.getResourceManager(PackType.SERVER_DATA)));
+//		event.addProvider(output -> new StructureUpdater(output, "structure/village", event.getResourceManager(PackType.SERVER_DATA))); TODO: Figure out why it wipes the NBT
 	}
 
 	private static class UndergroundLanguageProvider extends LanguageProvider {
