@@ -10,6 +10,6 @@ public class UndergroundBiomeTags {
 	public static final TagKey<Biome> HAS_VILLAGE_UNDERGROUND = create("has_structure/village_underground");
 
 	private static TagKey<Biome> create(String id) {
-		return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, id));
+		return TagKey.create(Registries.BIOME, Constants.modLoc(id));
 	}
 }

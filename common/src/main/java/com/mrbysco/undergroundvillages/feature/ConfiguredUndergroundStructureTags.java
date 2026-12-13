@@ -10,6 +10,6 @@ public interface ConfiguredUndergroundStructureTags {
 	TagKey<Structure> UNDERGROUND_VILLAGE = create("underground_village");
 
 	private static TagKey<Structure> create(String path) {
-		return TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, path));
+		return TagKey.create(Registries.STRUCTURE, Constants.modLoc(path));
 	}
 }

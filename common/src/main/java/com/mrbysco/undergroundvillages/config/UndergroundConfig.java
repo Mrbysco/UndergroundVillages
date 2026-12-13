@@ -5,10 +5,10 @@ import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class UndergroundConfig {
-	public static class Common {
+	public static class Generation {
 		public final IntValue yLevel;
 
-		Common(ModConfigSpec.Builder builder) {
+		Generation(ModConfigSpec.Builder builder) {
 			builder.comment("Generation settings")
 					.push("Generation");
 
@@ -21,10 +21,10 @@ public class UndergroundConfig {
 	}
 
 	public static final ModConfigSpec commonSpec;
-	public static final Common COMMON;
+	public static final Generation COMMON;
 
 	static {
-		final Pair<Common, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(Common::new);
+		final Pair<Generation, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(Generation::new);
 		commonSpec = specPair.getRight();
 		COMMON = specPair.getLeft();
 	}

@@ -38,8 +38,8 @@ public class StructureUpdater implements DataProvider {
 	private final PackOutput output;
 	private final ResourceManager resources;
 
-	public StructureUpdater(String basePath, PackOutput output, ResourceManager manager) {
-		this.basePath = basePath;
+	public StructureUpdater(PackOutput output, ResourceManager manager) {
+		this.basePath = "structure/village";
 		this.output = output;
 		this.resources = manager;
 	}

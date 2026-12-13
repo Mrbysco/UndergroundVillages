@@ -1,6 +1,5 @@
 package com.mrbysco.undergroundvillages.registration;
 
-import com.google.common.collect.Lists;
 import com.mrbysco.undergroundvillages.Constants;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -9,7 +8,6 @@ import net.minecraft.data.worldgen.features.PileFeatures;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -20,14 +18,14 @@ public class ModPlacedFeatures {
 	public static final ResourceKey<PlacedFeature> FLOWER_PLAIN_VILLAGE = createKey("flower_plain");
 
 	public static ResourceKey<PlacedFeature> createKey(String path) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, path));
+		return ResourceKey.create(Registries.PLACED_FEATURE, Constants.modLoc(path));
 	}
 
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
 		HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
-		PlacementUtils.register(context, PILE_HAY_VILLAGE, configuredFeatures.getOrThrow(PileFeatures.PILE_HAY), Lists.newArrayList());
-		PlacementUtils.register(context, OAK_VILLAGE, configuredFeatures.getOrThrow(TreeFeatures.OAK), Lists.newArrayList());
-		PlacementUtils.register(context, FLOWER_PLAIN_VILLAGE, configuredFeatures.getOrThrow(VegetationFeatures.FLOWER_PLAIN), Lists.newArrayList());
+		PlacementUtils.register(context, PILE_HAY_VILLAGE, configuredFeatures.getOrThrow(PileFeatures.PILE_HAY));
+		PlacementUtils.register(context, OAK_VILLAGE, configuredFeatures.getOrThrow(TreeFeatures.OAK));
+		PlacementUtils.register(context, FLOWER_PLAIN_VILLAGE, configuredFeatures.getOrThrow(VegetationFeatures.FLOWER_PLAIN));
 	}
 }

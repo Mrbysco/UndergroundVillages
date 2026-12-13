@@ -16,12 +16,12 @@ This mod adds Underground Villages to your world.
 [[dependencies.underground_villages]]
 modId="minecraft"
 type="REQUIRED"
-versionRange="[26.3,)"
+versionRange="[26.4,)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.underground_villages]]
 modId="neoforge"
 type="required"
-versionRange="[26.3.0.37-beta,)"
+versionRange="[26.4.0.0-beta,)"
 ordering="NONE"
 side="BOTH"

@@ -1,9 +1,9 @@
-// 26.3	2026-09-20T01:42:14.1833905	Registries for world
+// 26.4	2026-12-13T03:46:06.1267936	underground_villages-global/Registries for World (underground_villages[0]): [underground_villages]
 6c691655ac0d9c742d1815fe8c328dd4c090b8dd data/underground_villages/worldgen/placed_feature/flower_plain.json
 206e664f6e4b30792d4100b91754ed6c9a1c5bb0 data/underground_villages/worldgen/placed_feature/oak.json
 730fcb81c0ea59ff8e1afb0a9a298bc14670fbba data/underground_villages/worldgen/placed_feature/pile_hay.json
 c21ff09c1df8000de53815443d3d92a51859c5a6 data/underground_villages/worldgen/processor_list/street_cave.json
-4dee9fe4022cf5346b0b66b9bda0bab1a1050eb0 data/underground_villages/worldgen/structure/underground_village.json
+47437a6cf1e908b09542e7c77f57cb9870d910a0 data/underground_villages/worldgen/structure/underground_village.json
 7c03004ff77f95890439d3d09ad38abe8a34b0fa data/underground_villages/worldgen/structure_set/underground_villages.json
 840a082be941e11cc3a941985f034e0eae6c6133 data/underground_villages/worldgen/template_pool/village/common/animals.json
 f2c60143b37c695607a7afdacc88278bd7179516 data/underground_villages/worldgen/template_pool/village/common/butcher_animals.json

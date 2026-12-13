@@ -9,9 +9,7 @@ import com.mrbysco.undergroundvillages.registration.ModStructures;
 import com.mrbysco.undergroundvillages.registration.ModTemplatePools;
 import com.mrbysco.undergroundvillages.util.UndergroundBiomeTags;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.data.tags.StructureTagsProvider;
@@ -21,6 +19,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
@@ -28,29 +27,26 @@ import java.util.concurrent.CompletableFuture;
 @EventBusSubscriber
 public class UndergroundDatagen {
 	@SubscribeEvent
-	public static void gatherData(GatherDataEvent.Client event) {
-		DataGenerator generator = event.getGenerator();
-		PackOutput packOutput = generator.getPackOutput();
-
-		event.createWorldRegistryObjects(BUILDER);
-
-		event.createProvider(UndergroundStructureFeatureTagProvider::new);
-		event.createProvider(UndergroundBiomeTagProvider::new);
-		event.createProvider(UndergroundLanguageProvider::new);
-
-		generator.addProvider(true, new StructureUpdater("structure/village", packOutput, event.getResourceManager(PackType.SERVER_DATA)));
+	static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
+		event.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
+		event.add(Registries.PROCESSOR_LIST, ModProcessorLists::bootstrap);
+		event.add(Registries.STRUCTURE, ModStructures::bootstrap);
+		event.add(Registries.STRUCTURE_SET, ModStructureSets::bootstrap);
+		event.add(Registries.TEMPLATE_POOL, ModTemplatePools::bootstrap);
 	}
 
-	public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-			.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
-			.add(Registries.PROCESSOR_LIST, ModProcessorLists::bootstrap)
-			.add(Registries.STRUCTURE, ModStructures::bootstrap)
-			.add(Registries.STRUCTURE_SET, ModStructureSets::bootstrap)
-			.add(Registries.TEMPLATE_POOL, ModTemplatePools::bootstrap);
+	@SubscribeEvent
+	public static void gatherData(GatherDataEvent.Client event) {
+		event.addProvider(UndergroundStructureFeatureTagProvider::new);
+		event.addProvider(UndergroundBiomeTagProvider::new);
+		event.addProvider(UndergroundLanguageProvider::new);
+
+		event.addProvider((output) -> new StructureUpdater(output, event.getResourceManager(PackType.SERVER_DATA)));
+	}
 
 	private static class UndergroundLanguageProvider extends LanguageProvider {
 		public UndergroundLanguageProvider(PackOutput packOutput) {
-			super(packOutput, Constants.MOD_ID, "en_us");
+			super(packOutput, "en_us");
 		}
 
 		@Override
@@ -72,7 +68,7 @@ public class UndergroundDatagen {
 
 	public static class UndergroundStructureFeatureTagProvider extends StructureTagsProvider {
 		public UndergroundStructureFeatureTagProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-			super(packOutput, lookupProvider, Constants.MOD_ID);
+			super(packOutput, lookupProvider);
 		}
 
 		@Override
@@ -89,7 +85,7 @@ public class UndergroundDatagen {
 
 	public static class UndergroundBiomeTagProvider extends BiomeTagsProvider {
 		public UndergroundBiomeTagProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-			super(packOutput, lookupProvider, Constants.MOD_ID);
+			super(packOutput, lookupProvider);
 		}
 
 		@Override

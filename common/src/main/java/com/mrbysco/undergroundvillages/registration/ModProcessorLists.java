@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import java.util.List;
 
 public class ModProcessorLists {
-	public static final ResourceKey<StructureProcessorList> STREET_CAVE = ResourceKey.create(Registries.PROCESSOR_LIST, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "street_cave"));
+	public static final ResourceKey<StructureProcessorList> STREET_CAVE = ResourceKey.create(Registries.PROCESSOR_LIST, Constants.modLoc("street_cave"));
 
 	public static void bootstrap(BootstrapContext<StructureProcessorList> context) {
 		register(context, STREET_CAVE, ImmutableList.of(new RuleProcessor(ImmutableList.of(new ProcessorRule(new BlockMatchTest(Blocks.CALCITE),
@@ -28,9 +28,9 @@ public class ModProcessorLists {
 				new BlockMatchTest(Blocks.WATER), Blocks.WATER.defaultBlockState())))));
 	}
 
-	private static void register(BootstrapContext<StructureProcessorList> BootstrapContext,
-								 ResourceKey<StructureProcessorList> processorListResourceKey,
+	private static void register(BootstrapContext<StructureProcessorList> context,
+								 ResourceKey<StructureProcessorList> id,
 								 List<StructureProcessor> structureProcessorList) {
-		BootstrapContext.register(processorListResourceKey, new StructureProcessorList(structureProcessorList));
+		context.register(id, new StructureProcessorList(structureProcessorList));
 	}
 }
