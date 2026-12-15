@@ -78,8 +78,7 @@ public class StructureUpdater implements DataProvider {
 		final CompoundTag updatedNBT = DataFixTypes.STRUCTURE.updateToCurrentVersion(
 				DataFixers.getDataFixer(), nbt, NbtUtils.getDataVersion(nbt)
 		);
-		StructureTemplate template = new StructureTemplate();
-		StructureTemplate.load(BuiltInRegistries.BLOCK, updatedNBT);
+		StructureTemplate template = StructureTemplate.load(BuiltInRegistries.BLOCK, updatedNBT);
 		return template.save(new CompoundTag());
 	}
 
